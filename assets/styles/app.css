@@ -1,3 +1,22 @@
 body {
-    background-color: skyblue;
+    background-color: white;
+}
+
+.navbar {
+    background-color: #222;
+    color: white;
+    padding: 15px;
+}
+
+.navbar a {
+    color: white;
+    margin-right: 15px;
+}
+
+.toast-success {
+    color: #155724;
+}
+
+.toast-error {
+    color: #721c24;
 }
