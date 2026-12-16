@@ -16,5 +16,14 @@
 
     <p>{{ article.content|nl2br }}</p>
 
+    {% if is_granted('ARTICLE_EDIT', article) %}
+        <p><a href="{{ path('app_article_edit', {id: article.id}) }}">Modifier</a></p>
+
+        <form method="post" action="{{ path('app_article_delete', {id: article.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('delete-article') }}">
+            <button type="submit">Supprimer</button>
+        </form>
+    {% endif %}
+
     <p><a href="{{ path('app_home') }}">Retour aux articles</a></p>
 {% endblock %}

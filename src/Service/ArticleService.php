@@ -21,4 +21,15 @@ class ArticleService
         $this->entityManager->persist($article);
         $this->entityManager->flush();
     }
+
+    public function update(): void
+    {
+        $this->entityManager->flush();
+    }
+
+    public function delete(Article $article): void
+    {
+        $this->entityManager->remove($article);
+        $this->entityManager->flush();
+    }
 }

@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes articles{% endblock %}
+
+{% block body %}
+    <h1>Mes articles</h1>
+
+    {% for article in articles %}
+        <article>
+            <h2><a href="{{ path('app_article_show', {id: article.id}) }}">{{ article.title }}</a></h2>
+            <p>Le {{ article.createdAt|date('d/m/Y') }}</p>
+        </article>
+    {% else %}
+        <p>Tu n'as pas encore écrit d'article.</p>
+    {% endfor %}
+{% endblock %}
